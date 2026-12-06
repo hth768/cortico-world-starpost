@@ -70,7 +70,7 @@ export class HubAuth {
       const installationId = randomUUID(), deviceId = randomUUID();
       const start = await this.request(issuer, '/v1/pairings', { service: 'starpost', label, deviceId, installationId, publicKey: publicKey.export({ format: 'jwk' }) });
       const uri = new URL(start.verificationUri);
-      if (![issuer, officialTransport(issuer).origin].includes(uri.origin) || uri.pathname !== '/' || uri.username || uri.password || uri.searchParams.get('pair') !== start.pairingId) throw Error('Hub 返回的配对地址不合法');
+      if (hubIdentityOrigin(uri.origin) !== issuer || uri.pathname !== '/' || uri.username || uri.password || uri.searchParams.get('pair') !== start.pairingId) throw Error('Hub 返回的配对地址不合法');
       const header = Buffer.from(JSON.stringify({ alg: 'EdDSA' })).toString('base64url');
       const payload = Buffer.from(JSON.stringify({ pairingId: start.pairingId, challenge: start.challenge, installationId, service: 'starpost' })).toString('base64url');
       const unsigned = `${header}.${payload}`, signature = sign(null, Buffer.from(unsigned), privateKey).toString('base64url');

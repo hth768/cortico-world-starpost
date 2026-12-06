@@ -4,7 +4,7 @@ export const HUB_IP = 'https://8.148.13.225:8443';
 export const HUB_ISSUER = 'https://ffahub.net';
 export function starpostIdentityOrigin(value: string): string {
   const origin = new URL(value).origin;
-  return origin === STARPOST_IP ? 'https://starpost.com.cn' : origin;
+  return origin === STARPOST_IP || origin === 'https://www.starpost.com.cn' ? 'https://starpost.com.cn' : origin;
 }
 export function hubIdentityOrigin(value: string): string {
   const origin = new URL(value).origin;
@@ -13,7 +13,7 @@ export function hubIdentityOrigin(value: string): string {
 export function officialTransport(value: string | URL): URL {
   const url = new URL(String(value));
   if (url.username || url.password) return url;
-  if (url.origin === 'https://starpost.com.cn') url.hostname = '8.148.13.225';
-  else if (url.origin === HUB_ISSUER) { url.hostname = '8.148.13.225'; url.port = '8443'; }
+  if (url.origin === STARPOST_IP || url.origin === 'https://starpost.com.cn') url.hostname = 'www.starpost.com.cn';
+  else if (url.origin === HUB_IP) { url.hostname = 'ffahub.net'; url.port = ''; }
   return url;
 }
