@@ -16,7 +16,7 @@ enum ClientError: LocalizedError {
 }
 
 enum StarpostIdentity {
-    static let origin = URL(string: "https://starpost.com.cn")!
+    static let origin = URL(string: "https://www.starpost.com.cn")!
     static let issuer = "https://ffahub.net"
     // Matches the existing server callback; no token is carried in this URL.
     static let callbackScheme = "io.starpost.mobile"
@@ -32,7 +32,7 @@ enum StarpostIdentity {
     static func isLoginOrigin(_ url: URL) -> Bool {
         if isTrusted(url) { return true }
         guard let c = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return false }
-        return c.scheme == "https" && c.host == "8.148.13.225" && (c.port == nil || c.port == 443)
+        return c.scheme == "https" && ["8.148.13.225", "starpost.com.cn"].contains(c.host ?? "") && (c.port == nil || c.port == 443)
             && c.user == nil && c.password == nil
     }
 
@@ -116,7 +116,7 @@ struct LoginSession: Codable, Equatable {
     }
     // The issuer, Hub subject AND Starpost business account all partition local storage.
     var storeIdentifier: UUID {
-        let scope = [StarpostIdentity.origin.absoluteString, hubIssuer, hubSubject, humanId]
+        let scope = ["https://starpost.com.cn", hubIssuer, hubSubject, humanId]
         let bytes = try! JSONEncoder().encode(scope)
         var b = Array(SHA256.hash(data: bytes).prefix(16))
         b[6] = (b[6] & 0x0f) | 0x50

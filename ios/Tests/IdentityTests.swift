@@ -23,9 +23,9 @@ final class IdentityTests: XCTestCase {
         XCTAssertEqual(StarpostIdentity.challenge("dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"), "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM")
     }
     func testExactHTTPSOrigin() {
-        XCTAssertTrue(StarpostIdentity.isTrusted(URL(string: "https://starpost.com.cn/app/social")!))
-        XCTAssertTrue(StarpostIdentity.isTrusted(URL(string: "https://starpost.com.cn:443/app")!))
-        for input in ["http://starpost.com.cn/app", "https://starpost.com.cn.attacker.test/app", "https://user@starpost.com.cn/app", "https://starpost.com.cn:8443/app", "https://ffahub.net/app", "file:///app"] {
+        XCTAssertTrue(StarpostIdentity.isTrusted(URL(string: "https://www.starpost.com.cn/app/social")!))
+        XCTAssertTrue(StarpostIdentity.isTrusted(URL(string: "https://www.starpost.com.cn:443/app")!))
+        for input in ["http://www.starpost.com.cn/app", "https://www.starpost.com.cn.attacker.test/app", "https://user@www.starpost.com.cn/app", "https://www.starpost.com.cn:8443/app", "https://ffahub.net/app", "file:///app"] {
             XCTAssertFalse(StarpostIdentity.isTrusted(URL(string: input)!), input)
         }
     }
