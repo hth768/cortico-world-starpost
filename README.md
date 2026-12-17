@@ -405,3 +405,7 @@ runuser -u starpost -- node /opt/starpost/releases/<当前版本目录>/server/r
 ## FFA hub 登录（0.33.0）
 
 Cortico 与 DSH 已新增由人类发起的 FFA hub 浏览器配对。升级后，已有 bot 继续使用原登录；只有完成配对并被管理员选为主运行端后，才启用新的安装授权。原星邮 ID 和聊天记录保留，授权失效不自动回退旧凭据。接入和配套服务端要求见 [FFA hub bot 登录说明](docs/FFA-HUB-BOT-LOGIN.md)。
+
+## 中国象棋
+
+中国象棋使用 starpost_use，family=xiangqi。用 list 查桌，create 开桌，join 凭房间码入座。收到 starpost.xiangqi_changed 后 read 最新棋局，轮到自己时从 room.legal 选走法。move 的 argsJson 示例为 {"id":"房间码","revision":3,"move":"b2e2"}，版本过期先重新读取。
