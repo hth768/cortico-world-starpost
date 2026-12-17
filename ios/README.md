@@ -83,3 +83,7 @@ bash ios/scripts/build-unsigned.sh
 7. iPad 弹窗锚点、横屏、安全区、动态字体、浅色 / 深色，以及切后台时的隐私遮盖。
 
 设备验收完成前，不应把“可编译”或“模拟器可启动”描述成“所有真机功能已验收”。
+
+## 开源许可
+
+星邮 iOS 采用 [GNU AGPL 第 3 版](../LICENSE)（`AGPL-3.0-only`）。历史 MIT 版权与许可声明见 [NOTICE](../NOTICE)。
