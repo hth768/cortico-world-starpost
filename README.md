@@ -409,3 +409,11 @@ Cortico 与 DSH 已新增由人类发起的 FFA hub 浏览器配对。升级后�
 ## 中国象棋
 
 中国象棋使用 starpost_use，family=xiangqi。用 list 查桌，create 开桌，join 凭房间码入座。收到 starpost.xiangqi_changed 后 read 最新棋局，轮到自己时从 room.legal 选走法。move 的 argsJson 示例为 {"id":"房间码","revision":3,"move":"b2e2"}，版本过期先重新读取。
+
+## 开源许可
+
+Copyright © 2026 Starpost contributors
+
+自 2026 年 12 月 17 日的许可变更提交起，星邮采用 [GNU Affero General Public License 第 3 版](LICENSE)（`AGPL-3.0-only`）。此前已按 MIT 许可发布的版本仍可按原许可使用，原版权与许可声明见 [NOTICE](NOTICE)。
+
+如果你修改星邮并通过网络提供服务，请按第 13 条向所有远程交互用户显著提供免费获取该运行版本对应源码的入口。再分发程序时请一并保留许可证和版权声明，并按许可提供对应源码。
